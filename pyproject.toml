@@ -18,10 +18,13 @@ authors = [
 # packages the `hnn_tuning` helper modules import directly, so that
 # `pip install -e .` pulls them if they are missing.
 dependencies = [
-    "numpy",
-    "scipy",
+    "hnn-core[all]>=1.0.0",
+    "jupyterlab",
     "matplotlib",
+    "NEURON>=9.0.2",
+    "numpy",
     "pandas",
+    "scipy",
 ]
 
 [tool.setuptools]

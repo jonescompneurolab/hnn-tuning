@@ -12,52 +12,39 @@ and analysis notebooks used to develop and validate the new `duecker_ET_model` d
 
 ## Installation
 
-> **Note (pre-release):** the `duecker_ET_model` is on hnn-core `master` but
-> not yet in a hnn-core release. Until it is, `requirements.txt` installs
-> hnn-core directly from GitHub at a pinned commit, so you need `git`
-> available. Nothing else changes once the release is out.
+TODO Tested on macOS/arm64 with Python 3.12 and conda (Anaconda or Miniconda).
 
-Tested on macOS/arm64 with Python 3.12 and conda (Anaconda or Miniconda).
+1. First, follow all of the steps for your platform on the [HNN-Core Local Installation
+   Part 1 guide
+   here](https://jonescompneurolab.github.io/textbook/content/01_getting_started/installation.html#local-installation-part-1-platform-specific-requirements). Do
+   NOT perform steps from Part 2, only Part 1.
 
-1. If you installed NEURON with the standalone installer package, uninstall it
-   first so it does not shadow the pip-installed version.
+2. Open a new `Terminal` (MacOS / Linux) or `Ubuntu` (Windows Subsystem for Linux) window.
 
-2. Install Anaconda or Miniconda from
-   [https://www.anaconda.com/download/success](https://www.anaconda.com/download/success).
+3. Download and [install the `uv` Python package and project
+   manager](https://docs.astral.sh/uv/getting-started/installation/) by copying,
+   pasting, and running the following command:
 
-3. macOS only: install the Xcode Command-Line Tools (restart afterwards):
-   ```bash
-   xcode-select --install
-   ```
+    ```bash
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
 
-4. Create and activate the environment, and install MPI (needed for
-   `MPIBackend`, used by the network simulations):
-   ```bash
-   conda create -y -n hnn-tuning python=3.12
-   conda activate hnn-tuning
-   conda install -y "openmpi>5" mpi4py -c conda-forge
-   ```
+4. Close your `Terminal` / `Ubuntu` window, then open a new one.
 
-5. macOS only: let NEURON find the conda MPI libraries whenever the
-   environment is activated:
-   ```bash
-   mkdir -p $CONDA_PREFIX/etc/conda/activate.d $CONDA_PREFIX/etc/conda/deactivate.d
-   echo "export OLD_DYLD_FALLBACK_LIBRARY_PATH=\$DYLD_FALLBACK_LIBRARY_PATH" >> $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
-   echo "export DYLD_FALLBACK_LIBRARY_PATH=\$DYLD_FALLBACK_LIBRARY_PATH:\${CONDA_PREFIX}/lib" >> $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
-   echo "export DYLD_FALLBACK_LIBRARY_PATH=\$OLD_DYLD_FALLBACK_LIBRARY_PATH" >> $CONDA_PREFIX/etc/conda/deactivate.d/env_vars.sh
-   echo "unset OLD_DYLD_FALLBACK_LIBRARY_PATH" >> $CONDA_PREFIX/etc/conda/deactivate.d/env_vars.sh
-   conda deactivate && conda activate hnn-tuning
-   ```
-   For other operating systems see the
-   [hnn-core installation guide](https://jonescompneurolab.github.io/hnn-core/stable/install.html).
+5. Run the command `git` in your `Terminal` / `Ubuntu` window. If it is not installed, then [install `git` using these
+steps](https://docs.github.com/en/get-started/git-basics/set-up-git#setting-up-git). (If you are on Windows Subsystem for Linux, you need to install `git` using the *Linux* commands inside your `Ubuntu` window, not the *Windows* commands.)
 
-6. Clone this repository and install the requirements plus the `hnn_tuning`
+6. Clone this repository by running the following command:
+
+    ```bash
+    git clone https://github.com/jonescompneurolab/hnn-tuning
+    ```
+
+7. Next, we're going to create the first of two environments
+
+and install the requirements plus the `hnn_tuning`
    helper package.
 
-   ```bash
-     git clone https://github.com/jonescompneurolab/hnn-tuning
-   ```
-   
    Then:
    ```bash
    cd hnn-tuning
