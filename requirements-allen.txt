@@ -5,11 +5,13 @@
 # reproduce the simulations or figures.
 #
 # INSTALL THIS IN A SEPARATE ENVIRONMENT. The AllenSDK requires older numpy,
-# pandas and scipy versions that conflict with requirements.txt.
+# pandas and scipy versions that conflict with the main environment
+# (pyproject.toml). From the repository root:
 #
-#     conda create -n hnn-allen python=3.11
-#     conda activate hnn-allen
-#     pip install -r requirements-allen.txt
+#     uv python install 3.11
+#     uv venv -p 3.11 venv-allen-sdk
+#     source venv-allen-sdk/bin/activate
+#     uv pip install -r requirements-allen.txt
 #
 # Versions are those used to extract the shared features (Python 3.11.15).
 

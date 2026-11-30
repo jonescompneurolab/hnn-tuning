@@ -1,3 +1,8 @@
+# virtual environments (see README)
+/venv-hnn-tuning/
+/venv-allen-sdk/
+.venv/
+
 # byte-compiled / cache
 __pycache__/
 *.pyc
@@ -13,7 +18,7 @@ __pycache__/
 # generated figures / outputs (regenerable by re-running the notebooks)
 /results/
 
-# nested working copies — installed via requirements.txt instead, not tracked here
+# nested working copies — not tracked here
 /hnn-core/
 /submodule/
 

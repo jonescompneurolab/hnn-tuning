@@ -1,7 +1,7 @@
 """Extract electrophysiological features from human in vitro soma recordings.
 
-Requires the allensdk environment (see requirements-allen.txt), which must be
-separate from the main hnn-tuning environment.
+Requires the `venv-allen-sdk` environment (see requirements-allen.txt and the
+README), which must be separate from the main `venv-hnn-tuning` environment.
 
 Usage
 -----
