@@ -21,7 +21,7 @@ dependencies = [
     "jupyterlab",
     "matplotlib",
     "NEURON>=9.0.2",
-    "numpy",
+    "numpy==2.3.5",
     "pandas",
     "scipy",
 ]
