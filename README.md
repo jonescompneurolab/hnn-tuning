@@ -2,7 +2,8 @@
 
 Code, tutorials, and analysis accompanying the manuscript:
 
-> **TODO — manuscript title, authors, year, journal/preprint DOI**
+> Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic, and synaptic dynamics
+Katharina Duecker, Austin Soplata, Nicholas Tolley, Sarah Pugliese, Taylor A. E. Jones, Chetan Kandpal, Darcy E. Waller, Dylan S. Daniels, Stephanie R. Jones, 2026, biorxiv, doi:10.64898/2026.10.29.762964
 
 This repository contains the biophysical cell models, network configurations,
 and analysis notebooks used to develop and validate the new `duecker_ET_model` developed for
@@ -182,4 +183,6 @@ and has to be run in the *separate* `venv-allen-sdk` environment (see **Installa
 
 If you use this model for your own work, please cite as: 
 
-[`CITATION.cff`](CITATION.cff) (TO-DO!!)
+> Duecker et al., (2026). Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic, and synaptic dynamics. *biorxiv* <https://www.biorxiv.org/content/10.64898/2026.10.29.762964v3>
+
+
