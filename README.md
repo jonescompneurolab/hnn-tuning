@@ -13,7 +13,7 @@ and analysis notebooks used to develop and validate the new `duecker_ET_model` d
 ## Installation
 
 This repository uses **two separate Python environments**, because the Allen
-SDK needs older versions of numpy, pandas and scipy than everything else:
+SDK needs older versions of certain libraries:
 
 | Environment | Used for | Installed from |
 |-------------|----------|----------------|
@@ -24,18 +24,22 @@ Most users only need `venv-hnn-tuning`. The Allen features that
 `allen_get_ephys_data.py` extracts are already shared in `data/allen-data/`,
 so you only need `venv-allen-sdk` to re-extract them yourself.
 
-These instructions are for MacOS, Linux, and Windows Subsystem for Linux (WSL).
+These instructions are for MacOS, Linux, and Windows Subsystem for Linux (WSL), and use
+the `uv` package manager. If you prefer or must use Anaconda / `conda` instead, follow
+the [Anaconda / `conda` installation instructions here instead](conda-install.md).
 
-### Part 1: Prerequisites
+### Install Part 1: Prerequisites
 
 1. Follow all the steps for your platform in [HNN-Core Local Installation
    Part 1](https://jonescompneurolab.github.io/textbook/content/01_getting_started/installation.html#local-installation-part-1-platform-specific-requirements).
-   Do NOT do the steps from Part 2 on that page. Part 2 below replaces them.
+   **Do NOT do the steps from Part 2 on that page, only do Part 1 of that page.**
 
 2. Open a new `Terminal` (MacOS / Linux) or `Ubuntu` (Windows Subsystem for Linux) window.
 
-3. Download and [install the `uv` Python package and project
-   manager](https://docs.astral.sh/uv/getting-started/installation/) by copying,
+3. (Note: If you are already using Anaconda / `conda`, do not perform this step, and
+   instead follow the [Anaconda / `conda` installation instructions
+   here instead](conda-install.md).) Download and [install the `uv` Python package and
+   project manager](https://docs.astral.sh/uv/getting-started/installation/) by copying,
    pasting, and running the following command:
 
     ```bash
@@ -57,12 +61,14 @@ These instructions are for MacOS, Linux, and Windows Subsystem for Linux (WSL).
     cd hnn-tuning
     ```
 
-### Part 2: The main environment, `venv-hnn-tuning`
+### Install Part 2: The main environment, `venv-hnn-tuning`
 
-7. From inside the `hnn-tuning` directory, create the environment, activate it,
-   and install this repository with its dependencies. This installs
-   hnn-core (with MPI support), NEURON, JupyterLab, and the
-   `hnn_tuning` helper package:
+7. Copy, paste, and run all the following commands all together. From inside the
+   `hnn-tuning` directory, this will create the environment, activate it, and install
+   this repository with its dependencies. This installs hnn-core (with MPI support),
+   NEURON, JupyterLab, and the `hnn_tuning` helper package. This then compiles the
+   `single_cell_sim/epsp.mod` mechanism for your platform and, finally, checks that the
+   install works:
 
     ```bash
     uv python install 3.14
@@ -70,49 +76,40 @@ These instructions are for MacOS, Linux, and Windows Subsystem for Linux (WSL).
     source venv-hnn-tuning/bin/activate
     hash -r
     uv pip install -e .
-    ```
-
-8. Compile the `single_cell_sim/epsp.mod` mechanism for your platform:
-
-    ```bash
     cd single_cell_sim
     nrnivmodl
     cd ..
-    ```
-
-9. Check the install:
-
-    ```bash
     python -c "
     import hnn_core, hnn_tuning
     from hnn_core import neymotin_2020_model, MPIBackend, simulate_dipole
     with MPIBackend(n_procs=2):
         simulate_dipole(neymotin_2020_model(), tstop=20)
     print('--> SUCCESS: The test worked')
-    print(f'--> HNN-Core version is: {hnn_core.__version__}')
-    "
+    print(f'--> HNN-Core version is: {hnn_core.__version__}') "
     ```
 
-10. Whenever you open a new terminal to work with this repository, re-activate
-    the environment from the `hnn-tuning` directory before running any code
-    (including `jupyter lab`):
+10. Note: Whenever you open a new terminal to work with this repository, re-activate the
+    environment from the `hnn-tuning` directory before running any code (including
+    `jupyter lab`):
 
     ```bash
     source venv-hnn-tuning/bin/activate
     ```
 
-To work on hnn-core itself, clone it and, with `venv-hnn-tuning` active, run
-`uv pip install -e ".[dev]"` inside the hnn-core directory. This replaces the
-released hnn-core version in the environment.
-
-### Part 3 (optional): The Allen SDK environment, `venv-allen-sdk`
+### Install Part 3 (optional): The Allen SDK environment, `venv-allen-sdk`
 
 > **Only needed to run `extract_ephys/allen_get_ephys_data.py`.** Do not use
 > this environment for anything else, and do not install
 > `requirements-allen.txt` into `venv-hnn-tuning`. The two are incompatible.
 
-11. Open a new `Terminal` / `Ubuntu` window (or run `deactivate` if
-    `venv-hnn-tuning` is active), go to the `hnn-tuning` directory, and run:
+10. If `venv-hnn-tuning` is still active, run:
+
+    ```bash
+    deactivate
+    ```
+
+11. Run the following to create the new environment `venv-allen-sdk` and install its
+    required packages:
 
     ```bash
     uv python install 3.11
@@ -122,33 +119,18 @@ released hnn-core version in the environment.
     uv pip install -r requirements-allen.txt
     ```
 
-12. Run the script with this environment active. See the docstring at the top
-    of `extract_ephys/allen_get_ephys_data.py` for usage, for example:
+12. If desired, run the script to access the Allen Institute database with this
+    environment active. See the docstring at the top of
+    `extract_ephys/allen_get_ephys_data.py` for usage, for example:
 
     ```bash
     source venv-allen-sdk/bin/activate
     cd extract_ephys
-    python allen_get_ephys_data.py --all --data-dir <path_to_data>
+    python allen_get_ephys_data.py --all --data-dir ../data/allen-data
     ```
 
     When you're done, run `deactivate` before going back to the rest of the
     repository and activating `venv-hnn-tuning`.
-
----
-
-## Requirements
-
-All analysis code is Python. Dependencies are split across two files because
-they cannot coexist in one environment (see **Installation**).
-
-| File | Purpose | Environment |
-|------|---------|-------------|
-| `pyproject.toml` | Single cell and network simulations, reproduces all figures in manuscript. | `venv-hnn-tuning` (Python 3.14) |
-| `requirements-allen.txt` | Allen Cell Types Database analysis: only the extraction of electrophysiological features in `extract_ephys/allen_get_ephys_data.py`. | `venv-allen-sdk` (Python 3.11) |
-
-Core packages in `venv-hnn-tuning`: **hnn-core >= 1.0.0** (installed with
-`hnn-core[all]`, which includes **OpenMPI + mpi4py** for `MPIBackend`),
-**NEURON >= 9.0.2**, numpy, scipy, pandas, matplotlib, and JupyterLab.
 
 ---
 
