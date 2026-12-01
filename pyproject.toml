@@ -13,15 +13,17 @@ authors = [
     { name = "Katharina Duecker", email = "katharina.duecker@gmail.com" },
 ]
 
-# Runtime dependencies are listed in requirements.txt (which additionally
-# pins the hnn-core development fork and NEURON). This table names only the
-# packages the `hnn_tuning` helper modules import directly, so that
-# `pip install -e .` pulls them if they are missing.
+# Dependencies for everything in this repository EXCEPT
+# extract_ephys/allen_get_ephys_data.py, which needs its own separate
+# environment (see requirements-allen.txt and the README).
 dependencies = [
-    "numpy",
-    "scipy",
+    "hnn-core[all]>=1.0.0",
+    "jupyterlab",
     "matplotlib",
+    "NEURON>=9.0.2",
+    "numpy==2.3.5",
     "pandas",
+    "scipy",
 ]
 
 [tool.setuptools]
